@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio</title>
+<meta name="description" content="Portofolio: website, desain, dan karya digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2026.12.21">
+<script>(function(){var t='dark';try{t=localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.classList.add('js','boot');setTimeout(function(){document.documentElement.classList.remove('boot')},10000)})()</script>
+</head>
+<body>
+<header class="nav">
+  <a href="#home" class="logo" id="logo" aria-label="Beranda">F.</a>
+  <nav id="menu">
+    <a href="#about">Profil</a><a href="#skills">Skill</a><a href="#projects">Karya</a><a href="#reviews">Testimoni</a><a href="#contact">Kontak</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap/terang">☾</button>
+    <button class="icon-btn burger" id="burger" type="button" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-text">
+    <p class="hello" data-name="hello">Halo, saya</p>
+    <h1 data-name="name">Digyizz</h1>
+    <p class="role" data-name="role">Mahasiswa Teknik Informatika · Web &amp; Creative Developer</p>
+    <p class="lead" data-name="tagline">Saya membuat website dan karya digital yang cepat, rapi, dan enak dilihat.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">Lihat karya</a>
+      <a class="btn ghost" id="waHero" target="_blank" rel="noopener">Hubungi saya</a>
+    </div>
+    <div class="socials" id="socialsHero"></div>
+  </div>
+  <figure class="frame">
+    <div class="frame-shape"></div>
+    <img id="photo" alt="Foto profil" src="assets/profile.jpg" onerror="this.style.display='none'">
+    <span class="initial" aria-hidden="true">F</span>
+  </figure>
+</section>
+
+<section id="about" class="section reveal">
+  <h2>Tentang saya</h2>
+  <div class="about-grid">
+    <p data-name="about">Mahasiswa Teknik Informatika di Universitas Muhammadiyah Maumere.</p>
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+
+<section id="skills" class="section reveal">
+  <h2>Skill &amp; tools</h2>
+  <div class="skills" id="skillList"></div>
+</section>
+
+<section id="projects" class="section reveal">
+  <h2>Karya</h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="projectGrid"></div>
+</section>
+
+<section id="reviews" class="section reveal">
+  <h2>Testimoni</h2>
+  <div class="rate-sum" id="rateSum"></div>
+  <div class="grid reviews" id="reviewList"></div>
+  <button class="btn ghost" id="reviewBtn" type="button">Tulis testimoni</button>
+</section>
+
+<section id="contact" class="section contact reveal">
+  <h2>Punya proyek? Mari bicara.</h2>
+  <p>Butuh website atau desain seperti yang ada di galeri? Kirim pesan, saya balas lewat WhatsApp.</p>
+  <div class="cta c">
+    <button class="btn primary big" id="cartOpen" type="button">Buka keranjang</button>
+    <button class="btn ghost big" id="orderBtn" type="button">Pesan custom</button>
+    <button class="btn ghost big" id="askBtn" type="button">Tanya dulu</button>
+  </div>
+  <div class="socials" id="socialsContact"></div>
+</section>
+</main>
+<footer class="footer"><span id="year"></span> <span data-name="name"></span> · Dibuat dengan HTML, CSS, dan JavaScript<p class="demo-note" id="demoNote" hidden>Mode demo: website belum terhubung ke database (isi DEFAULT_API_URL di js/config.js).</p></footer>
+
+<dialog id="orderDlg">
+  <form method="dialog" class="dlg-head"><h3>Pesan website</h3><button class="icon-btn" aria-label="Tutup">✕</button></form>
+  <form id="orderForm" class="aform">
+    <label>Nama <input name="name" required maxlength="80"></label>
+    <label>Nomor WhatsApp atau kontak <input name="contact" required maxlength="80"></label>
+    <label>Jenis pesanan <select name="type"><option>Website portofolio</option><option>Website toko online</option><option>Landing page</option><option>Desain / konten visual</option><option>Lainnya</option></select></label>
+    <label>Budget (opsional) <input name="budget" maxlength="60" placeholder="Contoh: Rp 1.000.000"></label>
+    <label>Detail kebutuhan <textarea name="message" rows="3" maxlength="800"></textarea></label>
+    <button class="btn primary">Kirim pesanan</button>
+    <p id="orderMsg" role="status"></p>
+  </form>
+  <div id="orderDone" hidden><p>Pesanan terkirim. Lanjutkan ke WhatsApp agar cepat dibalas.</p><a class="btn primary" id="orderWa" target="_blank" rel="noopener">Buka WhatsApp</a></div>
+</dialog>
+<button class="fab" id="cartFab" type="button" aria-label="Buka keranjang pesanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><b id="cartCount">0</b></button>
+<div id="scrim" hidden></div>
+<aside id="cart" class="drawer" aria-hidden="true" aria-label="Keranjang pesanan">
+  <div class="dlg-head"><h3>Keranjang pesanan</h3><button class="icon-btn" id="cartClose" type="button" aria-label="Tutup">✕</button></div>
+  <div id="cartMain">
+    <div id="cartItems" class="citems"></div>
+    <form id="voucherForm" class="vrow" hidden><input id="vcode" placeholder="Kode promo" autocomplete="off" maxlength="20"><button class="btn ghost sm">Pakai</button></form>
+    <p id="vmsg" class="vmsg" role="status"></p>
+    <div id="cartSum" class="sum" hidden>
+      <div id="sBaseRow"><span>Harga normal</span><span id="sBase"></span></div>
+      <div id="sPromoRow" class="good"><span>Promo karya</span><span id="sPromo"></span></div>
+      <div><span>Subtotal</span><span id="sSub"></span></div>
+      <div id="sDiscRow" class="good"><span>Voucher</span><span id="sDisc"></span></div>
+      <div class="tot"><span>Total</span><span id="sTot"></span></div>
+      <p id="sNote" class="vmsg" hidden>Item tanpa harga belum dihitung. Total akhir disepakati lewat WhatsApp.</p>
+    </div>
+    <form id="cartForm" class="aform" hidden>
+      <label>Nama <input name="name" required maxlength="80"></label>
+      <label>Nomor WhatsApp atau kontak <input name="contact" required maxlength="80"></label>
+      <label>Catatan (opsional) <textarea name="message" rows="2" maxlength="800"></textarea></label>
+      <button class="btn primary">Kirim pesanan</button>
+      <p id="coMsg" role="status"></p>
+    </form>
+  </div>
+  <div id="cartDone" hidden><h3>Pesanan terkirim</h3><p>Kode pesanan <b id="doneCode"></b>. Konfirmasi lewat WhatsApp agar cepat diproses.</p><a class="btn primary" id="doneWa" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a></div>
+</aside>
+
+<dialog id="askDlg">
+  <form method="dialog" class="dlg-head"><h3>Tanya dulu</h3><button class="icon-btn" aria-label="Tutup">✕</button></form>
+  <form id="askForm" class="aform">
+    <label>Nama <input name="name" required maxlength="80"></label>
+    <label>Nomor WhatsApp atau kontak <input name="contact" required maxlength="80"></label>
+    <label>Pertanyaan Anda <textarea name="question" rows="4" required maxlength="800"></textarea></label>
+    <button class="btn primary">Kirim pertanyaan</button>
+    <p id="askMsg" role="status"></p>
+  </form>
+  <div id="askDone" hidden><p>Pertanyaan terkirim. Anda juga bisa langsung lanjut lewat WhatsApp.</p><a class="btn primary" id="askWa" target="_blank" rel="noopener">Buka WhatsApp</a></div>
+</dialog>
+
+<dialog id="reviewDlg">
+  <form method="dialog" class="dlg-head"><h3>Tulis testimoni</h3><button class="icon-btn" aria-label="Tutup">✕</button></form>
+  <form id="reviewForm" class="aform">
+    <label>Nama <input name="name" required maxlength="60"></label>
+    <div class="rate-pick"><span>Penilaian</span>
+      <div class="stars">
+        <input type="radio" name="rating" id="st5" value="5" required><label for="st5" title="5 bintang">★</label>
+        <input type="radio" name="rating" id="st4" value="4"><label for="st4" title="4 bintang">★</label>
+        <input type="radio" name="rating" id="st3" value="3"><label for="st3" title="3 bintang">★</label>
+        <input type="radio" name="rating" id="st2" value="2"><label for="st2" title="2 bintang">★</label>
+        <input type="radio" name="rating" id="st1" value="1"><label for="st1" title="1 bintang">★</label>
+      </div>
+    </div>
+    <label>Layanan atau karya yang dipesan <select name="project" id="rvProject"><option value="">Pilih (opsional)</option></select></label>
+    <label>Pengalaman Anda <textarea name="text" rows="4" required maxlength="600"></textarea></label>
+    <button class="btn primary">Kirim testimoni</button>
+    <p id="rvMsg" role="status"></p>
+  </form>
+  <div id="rvDone" hidden><p>Terima kasih! Testimoni Anda tampil di website setelah disetujui admin.</p></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="js/config.js?v=2026.12.21"></script>
+<script src="js/dataService.js?v=2026.12.21"></script>
+<script src="js/icons.js?v=2026.12.21"></script>
+<script src="js/app.js?v=2026.12.21"></script>
+<script>
+/* Pemeriksa kesesuaian file: memberi tahu bila ada file CSS/JS yang masih versi lama (mis. belum terunggah ke GitHub). */
+(function(){var B='2026.12.21',need=['dataService','icons','app'];addEventListener('load',function(){setTimeout(function(){
+var css=(getComputedStyle(document.documentElement).getPropertyValue('--build')||'').replace(/["'\s]/g,''),bad=[],b=window.__builds||{};
+if(css!==B)bad.push('css/style.css');
+need.forEach(function(n){if(b[n]!==B)bad.push('js/'+n+'.js')});
+if(bad.length){var d=document.createElement('div');d.setAttribute('role','alert');d.className='stale-banner';
+d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#b45309;color:#fff;padding:.7rem 1rem;font:500 14px/1.45 system-ui,sans-serif;text-align:center';
+d.innerHTML='<b>File situs belum selaras.</b> Masih versi lama: '+bad.join(', ')+'. Unggah ulang SEMUA file ke GitHub (timpa file lama), lalu di Vercel buka Deployments → Redeploy (matikan &quot;Use existing Build Cache&quot;) dan tekan Ctrl+Shift+R.';
+document.body.insertBefore(d,document.body.firstChild)}
+},500)})})();
+</script>
+</body>
+</html>

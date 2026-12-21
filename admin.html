@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2026.12.21">
+<link rel="stylesheet" href="css/admin.css?v=2026.12.21">
+<script>(function(){var t='dark';try{t=localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.dataset.theme=t})()</script>
+</head>
+<body class="adm">
+<div id="boot" class="boot-splash" role="status"><div class="spin"></div><p>Memuat panel…</p></div>
+<div id="sideScrim" hidden></div>
+<div id="app" class="frame-admin" hidden>
+  <aside class="side">
+    <div class="brand"><span id="brandMark" class="bm"></span><small id="brandSub"></small></div>
+    <nav id="nav"></nav>
+    <div class="side-foot"><a class="nv" href="index.html" target="_blank" rel="noopener">Lihat website</a><button class="nv" id="logout" type="button">Keluar</button></div>
+  </aside>
+
+  <main class="main">
+    <div id="warnBar" class="warn" role="alert" hidden></div>
+    <header class="top">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Buka menu">☰</button>
+      <div class="top-title"><h2 id="title">Ringkasan</h2><p class="muted" id="sub"></p></div>
+      <div class="top-actions"><button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap/terang">☾</button><span class="avatar" id="avatar"></span></div>
+    </header>
+
+    <section class="view" id="v-dash">
+      <div class="dgrid">
+        <article class="glass a-rev" id="kRev"></article>
+        <article class="glass a-promo promo" id="kPromo"></article>
+        <article class="glass a-top" id="kTop"></article>
+        <article class="glass a-stat" id="kStat"></article>
+        <article class="glass a-chart"><div class="chart-head"><h3>Performa penjualan</h3><div class="pills" data-range></div></div><div id="chart1" class="chart"></div></article>
+        <article class="glass a-recent"><h3>Pesanan terbaru</h3><div id="recent" class="list"></div></article>
+      </div>
+    </section>
+
+    <section class="view" id="v-analysis" hidden>
+      <div class="bar spread"><div class="pills" data-range></div><button class="btn ghost sm" id="csvBtn" type="button">Unduh rekap (CSV)</button></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="dgrid2">
+        <article class="glass s-all"><h3>Pendapatan</h3><div id="chart2" class="chart"></div><p class="muted small">Pendapatan dihitung dari pesanan berstatus Selesai, per tanggal pesanan masuk.</p></article>
+        <article class="glass"><h3>Penjualan per karya</h3><div id="byProject"></div></article>
+        <article class="glass"><h3>Pemakaian voucher</h3><div id="byVoucher"></div></article>
+        <article class="glass s-all"><h3>Rekap bulanan (12 bulan)</h3><div class="tbl-wrap"><table class="tbl" id="recap"></table></div></article>
+      </div>
+    </section>
+
+    <section class="view" id="v-orders" hidden>
+      <div class="bar"><label class="inline">Tampilkan <select id="orderFilter"><option value="">Semua status</option><option>Baru</option><option>Diproses</option><option>Selesai</option><option>Dibatalkan</option></select></label></div>
+      <div id="orderList" class="list"></div>
+    </section>
+
+    <section class="view" id="v-customers" hidden>
+      <div class="bar spread"><input id="custQ" type="search" placeholder="Cari nama, kontak, kode, atau item…" aria-label="Cari konsumen"><button class="btn ghost sm" id="custCsv" type="button">Unduh rekap (CSV)</button></div>
+      <article class="glass"><h3>Daftar konsumen</h3><div class="tbl-wrap"><table class="tbl" id="custTbl"></table></div></article>
+      <article class="glass" style="margin-top:1rem"><h3>Rincian pesanan &amp; isi keranjang</h3><div class="tbl-wrap"><table class="tbl" id="cartTbl"></table></div>
+      <p class="muted small">Keranjang tercatat sebagai pesanan saat konsumen menekan “Kirim pesanan”. Isi keranjang yang belum dikirim hanya tersimpan di browser konsumen.</p></article>
+    </section>
+
+    <section class="view" id="v-asks" hidden><div id="askList" class="list"></div></section>
+    <section class="view" id="v-reviews" hidden><div id="reviewList" class="list"></div></section>
+
+    <section class="view" id="v-vouchers" hidden>
+      <form id="voucherForm" class="panel wide">
+        <h3 id="voucherFormTitle">Buat voucher promo</h3>
+        <input type="hidden" name="id">
+        <div class="cols">
+          <label>Kode voucher <input name="code" required maxlength="20" placeholder="Contoh: HEMAT10" style="text-transform:uppercase"></label>
+          <label>Jenis potongan <select name="type"><option value="percent">Persen (%)</option><option value="fixed">Nominal (Rp)</option></select></label>
+        </div>
+        <div class="cols">
+          <label>Nilai potongan <input name="value" required inputmode="numeric" placeholder="10 atau 50000"></label>
+          <label>Minimal belanja (Rp, opsional) <input name="minTotal" inputmode="numeric" value="0"></label>
+        </div>
+        <div class="cols">
+          <label>Kuota pemakaian (0 = tanpa batas) <input name="maxUses" inputmode="numeric" value="0"></label>
+          <label>Berlaku sampai (opsional) <input name="expires" type="date"></label>
+        </div>
+        <label class="inline"><input type="checkbox" name="active" checked> Voucher aktif</label>
+        <div class="acts"><button class="btn primary">Simpan voucher</button><button class="btn ghost" type="button" id="voucherCancel">Batal</button></div>
+        <p class="muted small">Hanya admin yang bisa membuat voucher. Pengunjung hanya bisa memasukkan kode di keranjang.</p>
+      </form>
+      <div id="voucherList" class="list"></div>
+    </section>
+
+    <section class="view" id="v-home" hidden>
+      <form id="homeForm" class="panel wide">
+        <div class="bgopt">
+          <label><input type="checkbox" id="rmBg"> Hapus latar belakang otomatis saat unggah (untuk foto/logo berlatar polos, mis. hitam atau putih)</label>
+          <label>Toleransi <input type="range" id="rmTol" min="5" max="90" value="30"></label>
+        </div>
+        <div class="photo-edit">
+          <img id="photoPrev" alt="Foto profil" src="assets/profile.jpg" onerror="this.style.visibility='hidden'">
+          <div>
+            <label>Foto profil (URL) <input name="photo" placeholder="https://… atau unggah di bawah"></label>
+            <label>Unggah foto <input type="file" id="photoFile" accept="image/*"></label>
+          </div>
+        </div>
+        <div class="photo-edit logo-edit">
+          <span class="icon-prev logo-prev" id="logoPrev">F.</span>
+          <div>
+            <label>Logo sudut kiri atas (link gambar) <input name="logo" placeholder="https://… atau unggah di bawah"></label>
+            <label>Unggah logo <input type="file" id="logoFile" accept="image/*"></label>
+            <div class="acts"><label class="mini">Teks logo bila tanpa gambar <input name="logotext" maxlength="4" style="width:80px"></label><button type="button" class="btn ghost sm" id="logoClear">Hapus gambar logo</button></div>
+          </div>
+        </div>
+        <div class="cols">
+          <label>Nama <input name="name" maxlength="60"></label>
+          <label>Peran / jabatan <input name="role" maxlength="120"></label>
+        </div>
+        <label>Kalimat pembuka <input name="tagline" maxlength="200"></label>
+        <label>Tentang saya <textarea name="about" rows="4" maxlength="1000"></textarea></label>
+        <label>Nomor WhatsApp (contoh 6281234567890) <input name="wa" inputmode="numeric"></label>
+        <h3>Media sosial</h3>
+        <div id="socList" class="soc-list"></div>
+        <input type="hidden" name="socials">
+        <div class="acts"><button type="button" class="btn ghost sm" id="socAdd">+ Tambah media sosial</button></div>
+        <button class="btn primary">Simpan beranda</button>
+      </form>
+    </section>
+
+    <section class="view" id="v-projects" hidden>
+      <form id="projectForm" class="panel wide">
+        <h3 id="projectFormTitle">Tambah karya</h3>
+        <input type="hidden" name="id">
+        <div class="cols">
+          <label>Judul <input name="title" required maxlength="100"></label>
+          <label>Kategori <input name="category" required maxlength="40" placeholder="Website / Desain / Konten"></label>
+        </div>
+        <div class="cols">
+          <label>Harga normal (Rp) <input name="price" inputmode="numeric" placeholder="1500000"></label>
+          <label>Link karya <input name="link" placeholder="https://…"></label>
+        </div>
+        <fieldset class="promo-box">
+          <legend>Promo / diskon karya ini</legend>
+          <div class="cols">
+            <label>Jenis promo <select name="promoType"><option value="">Tanpa promo</option><option value="percent">Persen (%)</option><option value="fixed">Potongan nominal (Rp)</option></select></label>
+            <label>Nilai promo <input name="promoValue" inputmode="numeric" placeholder="20 atau 100000"></label>
+          </div>
+          <div class="cols">
+            <label>Nama promo (opsional) <input name="promoLabel" maxlength="40" placeholder="Diskon akhir tahun"></label>
+            <label>Berlaku sampai (opsional) <input name="promoEnds" type="date"></label>
+          </div>
+          <p class="muted small" id="promoPreview"></p>
+        </fieldset>
+        <label>Gambar (URL) <input name="image" placeholder="https://… atau unggah di bawah"></label>
+        <label>Unggah gambar <input type="file" id="projectFile" accept="image/*"></label>
+        <label>Deskripsi <textarea name="description" rows="3" maxlength="500"></textarea></label>
+        <div class="acts"><button class="btn primary">Simpan karya</button><button class="btn ghost" type="button" id="projectCancel">Batal</button></div>
+      </form>
+      <div id="projectList" class="list"></div>
+    </section>
+
+    <section class="view" id="v-skills" hidden>
+      <form id="skillForm" class="panel wide">
+        <h3 id="skillFormTitle">Tambah skill</h3>
+        <input type="hidden" name="id">
+        <div class="cols">
+          <label>Nama skill <input name="name" required maxlength="40"></label>
+          <label>Ikon (emoji, singkatan, atau link gambar) <input name="icon" placeholder="Contoh: JS, 🎨, atau https://…"></label>
+        </div>
+        <div class="icon-edit">
+          <span class="icon-prev" id="iconPrev">?</span>
+          <label>Unggah logo skill (PNG, JPG, atau SVG) <input type="file" id="skillFile" accept="image/*"></label>
+        </div>
+        <div class="acts"><button class="btn primary">Simpan skill</button><button class="btn ghost" type="button" id="skillCancel">Batal</button></div>
+      </form>
+      <div id="skillList" class="list"></div>
+    </section>
+
+    <section class="view" id="v-db" hidden>
+      <div class="panel wide">
+        <h3>Koneksi database</h3>
+        <p class="muted" id="dbStatus"></p>
+        <p class="muted small" id="dbVersion"></p>
+        <label>Link Web App Google Apps Script (/exec) <input id="dbUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <div class="acts"><button class="btn primary" id="dbSave" type="button">Simpan &amp; tes</button><button class="btn ghost" id="dbReset" type="button">Putuskan (mode demo)</button></div>
+        <p class="muted small">Link ini tersimpan di browser Anda. Agar pengunjung website memakai database yang sama, tempel baris ini ke bagian atas <code>js/config.js</code>:</p>
+        <pre class="code" id="dbSnippet"></pre>
+        <button class="btn ghost sm" id="dbCopy" type="button">Salin baris</button>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+<script src="js/config.js?v=2026.12.21"></script>
+<script src="js/dataService.js?v=2026.12.21"></script>
+<script src="js/icons.js?v=2026.12.21"></script>
+<script src="js/admin.js?v=2026.12.21"></script>
+<script>
+/* Pemeriksa kesesuaian file: memberi tahu bila ada file CSS/JS yang masih versi lama (mis. belum terunggah ke GitHub). */
+(function(){var B='2026.12.21',need=['dataService','icons','admin'];addEventListener('load',function(){setTimeout(function(){
+var css=(getComputedStyle(document.documentElement).getPropertyValue('--build')||'').replace(/["'\s]/g,''),cssA=(getComputedStyle(document.documentElement).getPropertyValue('--build-admin')||'').replace(/["\'\s]/g,''),bad=[],b=window.__builds||{};
+if(css!==B)bad.push('css/style.css');if(cssA!==B)bad.push('css/admin.css');
+need.forEach(function(n){if(b[n]!==B)bad.push('js/'+n+'.js')});
+if(bad.length){var d=document.createElement('div');d.setAttribute('role','alert');d.className='stale-banner';
+d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#b45309;color:#fff;padding:.7rem 1rem;font:500 14px/1.45 system-ui,sans-serif;text-align:center';
+d.innerHTML='<b>File situs belum selaras.</b> Masih versi lama: '+bad.join(', ')+'. Unggah ulang SEMUA file ke GitHub (timpa file lama), lalu di Vercel buka Deployments → Redeploy (matikan &quot;Use existing Build Cache&quot;) dan tekan Ctrl+Shift+R.';
+document.body.insertBefore(d,document.body.firstChild)}
+},500)})})();
+</script>
+</body>
+</html>

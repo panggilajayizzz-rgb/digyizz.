@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Masuk Admin — Portofolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2026.12.21">
+<link rel="stylesheet" href="css/admin.css?v=2026.12.21">
+<script>(function(){var t='dark';try{t=localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.dataset.theme=t})()</script>
+</head>
+<body class="auth">
+<div class="orb o1"></div><div class="orb o2"></div>
+<main class="auth-card">
+  <a class="brand" href="index.html" id="lbrand" aria-label="Beranda"></a>
+  <h1>Masuk admin</h1>
+  <p class="muted">Kelola pesanan, beranda, karya, dan skill.</p>
+  <form id="loginForm">
+    <details id="dbBox">
+      <summary>Hubungkan database (Google Apps Script)</summary>
+      <label>Link Web App (berakhiran /exec) <input id="api" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <p class="muted small" id="dbState"></p>
+    </details>
+    <label>Kunci admin
+      <span class="pw"><input id="key" type="password" required autocomplete="current-password" autofocus>
+      <button type="button" class="eye" id="eye" aria-label="Tampilkan atau sembunyikan kunci">👁</button></span>
+    </label>
+    <p id="msg" class="err" role="alert"></p>
+    <button class="btn primary" id="go">Masuk</button>
+  </form>
+  <div class="auth-links"><a href="index.html">← Ke website</a><button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap/terang">☾</button></div>
+</main>
+<script src="js/config.js?v=2026.12.21"></script>
+<script src="js/dataService.js?v=2026.12.21"></script>
+<script src="js/login.js?v=2026.12.21"></script>
+<script>
+/* Pemeriksa kesesuaian file: memberi tahu bila ada file CSS/JS yang masih versi lama (mis. belum terunggah ke GitHub). */
+(function(){var B='2026.12.21',need=['dataService','login'];addEventListener('load',function(){setTimeout(function(){
+var css=(getComputedStyle(document.documentElement).getPropertyValue('--build')||'').replace(/["'\s]/g,''),cssA=(getComputedStyle(document.documentElement).getPropertyValue('--build-admin')||'').replace(/["\'\s]/g,''),bad=[],b=window.__builds||{};
+if(css!==B)bad.push('css/style.css');if(cssA!==B)bad.push('css/admin.css');
+need.forEach(function(n){if(b[n]!==B)bad.push('js/'+n+'.js')});
+if(bad.length){var d=document.createElement('div');d.setAttribute('role','alert');d.className='stale-banner';
+d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#b45309;color:#fff;padding:.7rem 1rem;font:500 14px/1.45 system-ui,sans-serif;text-align:center';
+d.innerHTML='<b>File situs belum selaras.</b> Masih versi lama: '+bad.join(', ')+'. Unggah ulang SEMUA file ke GitHub (timpa file lama), lalu di Vercel buka Deployments → Redeploy (matikan &quot;Use existing Build Cache&quot;) dan tekan Ctrl+Shift+R.';
+document.body.insertBefore(d,document.body.firstChild)}
+},500)})})();
+</script>
+</body>
+</html>
